@@ -43,7 +43,55 @@ cached, and is not committed.
   that of the unrecalibrated model on the same patients.
 
 ## Results
-To be filled after the run.
+
+Full tables are in `results/summary.md`.
+
+![Brier by budget](results/brier_by_budget.svg)
+
+The average in the chart is pulled down by Switzerland, where every recalibration helps a lot. The per-site table
+below is the fairer view.
+
+**Logistic model:** median Brier on the remaining patients. The share of 200 draws that beat no recalibration is in
+brackets.
+
+| Site (prevalence) | n | none | intercept | temperature | platt | isotonic |
+|---|---|---|---|---|---|---|
+| Cleveland (0.46) | 10 | 0.158 | 0.159 (47%) | 0.165 (9%) | 0.187 (12%) | 0.192 (4%) |
+| Cleveland | 50 | 0.158 | 0.154 (82%) | 0.159 (28%) | 0.155 (62%) | 0.165 (22%) |
+| Cleveland | 100 | 0.158 | 0.152 (92%) | 0.158 (30%) | 0.152 (83%) | 0.158 (55%) |
+| Hungary (0.36) | 10 | 0.148 | 0.131 (76%) | 0.154 (4%) | 0.156 (38%) | 0.157 (32%) |
+| Hungary | 50 | 0.148 | 0.127 (98%) | 0.148 (12%) | 0.127 (98%) | 0.138 (82%) |
+| Switzerland (0.93) | 10 | 0.186 | **0.067** (100%) | 0.193 (17%) | 0.069 (98%) | 0.069 (98%) |
+| VA Long Beach (0.74) | 10 | 0.165 | 0.173 (26%) | 0.168 (36%) | 0.189 (16%) | 0.195 (6%) |
+| VA Long Beach | 100 | 0.165 | 0.167 (54%) | 0.162 (70%) | 0.161 (70%) | 0.165 (52%) |
+
+Without any target labels, Platt or isotonic calibration fitted on the source hospitals made the Brier score worse at
+three of four hospitals for the logistic model (for example Hungary 0.147 → 0.158). The exception was isotonic at VA
+Long Beach (0.165 → 0.157).
+
+What this shows:
+1. **Calibrating before deployment does not travel.** A model calibrated on its own source data is calibrated for
+   those hospitals, not for the next one.
+2. **With few local labels, fix the level first.** The intercept-only update was the best or joint-best method at 10
+   to 50 labels in almost every setting. With 10 labelled patients it beat no update in 76% of draws in Hungary and in
+   all draws in Switzerland, where the Brier score fell from 0.186 to 0.067. The model under-predicted badly there,
+   because 93% of the patients had disease.
+3. **Isotonic regression needs about 100 labels.** At 10 labels it was worse than doing nothing in 94–96% of draws in
+   Cleveland and VA Long Beach.
+4. **Temperature scaling alone rarely helped** (it beat no update in 4–46% of draws at 10–50 labels), because the main
+   problem across hospitals was the risk level, not over-confidence.
+5. **When the level is already right, small updates can only hurt.** At VA Long Beach the mean risk was within 1.4
+   points of the observed rate, but the calibration slope was 0.61. Intercept updates with 10–25 labels made things
+   worse, and slope-fixing methods (temperature, Platt) began to help at 50 labels or more.
+
+The random forest showed the same pattern (`results/summary.md`).
+
+## Limitations
+- There are four small hospitals, and Switzerland (123 patients, 93% with disease) is extreme. Each target hospital
+  has one draw of its population, so the draws vary which patients are labelled, not which hospital it is.
+- There are two model types, both on ten attributes.
+- Labelled patients are drawn at random. A real hospital may label a biased subset (for example, only the patients
+  who were referred on).
 
 ## Run
 ```bash
