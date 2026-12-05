@@ -66,8 +66,8 @@ brackets.
 | VA Long Beach | 100 | 0.165 | 0.167 (54%) | 0.162 (70%) | 0.161 (70%) | 0.165 (52%) |
 
 Without any target labels, Platt or isotonic calibration fitted on the source hospitals made the Brier score worse at
-three of four hospitals for the logistic model (for example Hungary 0.147 → 0.158). The exception was isotonic at VA
-Long Beach (0.165 → 0.157).
+three of four hospitals for the logistic model (for example Hungary 0.147 → 0.158). The exception was VA Long
+Beach (none 0.165, Platt 0.164, isotonic 0.157).
 
 What this shows:
 1. **Calibrating before deployment does not travel.** A model calibrated on its own source data is calibrated for
@@ -78,7 +78,7 @@ What this shows:
    because 93% of the patients had disease.
 3. **Isotonic regression needs about 100 labels.** At 10 labels it was worse than doing nothing in 94–96% of draws in
    Cleveland and VA Long Beach.
-4. **Temperature scaling alone rarely helped** (it beat no update in 4–46% of draws at 10–50 labels), because the main
+4. **Temperature scaling alone rarely helped** (it beat no update in only 4–48% of draws at 10–25 labels), because the main
    problem across hospitals was the risk level, not over-confidence.
 5. **When the level is already right, small updates can only hurt.** At VA Long Beach the mean risk was within 1.4
    points of the observed rate, but the calibration slope was 0.61. Intercept updates with 10–25 labels made things
