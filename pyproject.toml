@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "probability-calibration-benchmark"
+name = "calibration-transfer-across-hospitals"
 version = "0.1.0"
 description = "Recalibrating a clinical risk model at a new hospital: which method, and how many local labels are needed."
 requires-python = ">=3.9"
