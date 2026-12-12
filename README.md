@@ -1,4 +1,4 @@
-# Probability Calibration Benchmark
+# Recalibrating a Clinical Risk Model at a New Hospital
 
 **A risk model moves to a new hospital. Which recalibration method should you use, and how many local labelled
 patients do you need before it helps rather than hurts?**
