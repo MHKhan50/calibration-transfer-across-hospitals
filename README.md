@@ -1,5 +1,7 @@
 # Recalibrating a Clinical Risk Model at a New Hospital
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128599.svg)](https://doi.org/10.5281/zenodo.25128599)
+
 **A risk model moves to a new hospital. Which recalibration method should you use, and how many local labelled
 patients do you need before it helps rather than hurts?**
 
